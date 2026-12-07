@@ -20,7 +20,7 @@
             <div class="lg:col-span-2 space-y-8">
                 <!-- Foto Utama Ambience -->
                 <div class="rounded-2xl overflow-hidden shadow-md bg-white border border-stone-200">
-                    <img src="{{ $outlet->image }}"
+                    <img src="{{ $outlet->image_url }}"
                          alt="{{ $outlet->name }}"
                          class="w-full h-80 sm:h-[420px] object-cover">
                 </div>
@@ -101,6 +101,7 @@
 
                     <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $outlet->rsvp) }}"
                        target="_blank"
+                       style="background-color: #047857; color: #ffffff;"
                        class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-700 text-white font-semibold hover:bg-emerald-800 transition shadow-sm text-center">
                         <span>💬</span> Reservasi via WhatsApp
                     </a>

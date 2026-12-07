@@ -24,30 +24,55 @@
                     </div>
                 </a>
 
-                <!-- Desktop Navigation Menu (4 Menu Wajib) -->
-                <nav class="hidden md:flex items-center space-x-2">
+                <!-- Desktop Navigation Menu -->
+                <nav class="hidden md:flex items-center space-x-1">
                     <a href="{{ route('home') }}"
-                       class="px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 {{ request()->routeIs('home') ? 'bg-[#1C2D27] text-amber-100 shadow-sm' : 'text-stone-700 hover:text-[#1C2D27] hover:bg-stone-100' }}">
+                       class="px-3.5 py-2 rounded-full text-sm font-medium transition-all duration-200 {{ request()->routeIs('home') ? 'bg-[#1C2D27] text-amber-100 shadow-sm' : 'text-stone-700 hover:text-[#1C2D27] hover:bg-stone-100' }}">
                         Beranda
                     </a>
                     <a href="{{ route('about') }}"
-                       class="px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 {{ request()->routeIs('about') ? 'bg-[#1C2D27] text-amber-100 shadow-sm' : 'text-stone-700 hover:text-[#1C2D27] hover:bg-stone-100' }}">
+                       class="px-3.5 py-2 rounded-full text-sm font-medium transition-all duration-200 {{ request()->routeIs('about') ? 'bg-[#1C2D27] text-amber-100 shadow-sm' : 'text-stone-700 hover:text-[#1C2D27] hover:bg-stone-100' }}">
                         Tentang Kami
                     </a>
                     <a href="{{ route('outlets.index') }}"
-                       class="px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 {{ request()->routeIs('outlets.*') ? 'bg-[#1C2D27] text-amber-100 shadow-sm' : 'text-stone-700 hover:text-[#1C2D27] hover:bg-stone-100' }}">
-                        Outlet Kami
+                       class="px-3.5 py-2 rounded-full text-sm font-medium transition-all duration-200 {{ request()->routeIs('outlets.*') ? 'bg-[#1C2D27] text-amber-100 shadow-sm' : 'text-stone-700 hover:text-[#1C2D27] hover:bg-stone-100' }}">
+                        Outlet
+                    </a>
+                    <a href="{{ route('services.index') }}"
+                       class="px-3.5 py-2 rounded-full text-sm font-medium transition-all duration-200 {{ request()->routeIs('services.*') ? 'bg-[#1C2D27] text-amber-100 shadow-sm' : 'text-stone-700 hover:text-[#1C2D27] hover:bg-stone-100' }}">
+                        Layanan
+                    </a>
+                    <a href="{{ route('articles.index') }}"
+                       class="px-3.5 py-2 rounded-full text-sm font-medium transition-all duration-200 {{ request()->routeIs('articles.*') ? 'bg-[#1C2D27] text-amber-100 shadow-sm' : 'text-stone-700 hover:text-[#1C2D27] hover:bg-stone-100' }}">
+                        Berita
+                    </a>
+                    <a href="{{ route('gallery.index') }}"
+                       class="px-3.5 py-2 rounded-full text-sm font-medium transition-all duration-200 {{ request()->routeIs('gallery.*') ? 'bg-[#1C2D27] text-amber-100 shadow-sm' : 'text-stone-700 hover:text-[#1C2D27] hover:bg-stone-100' }}">
+                        Galeri
                     </a>
                     <a href="{{ route('contact') }}"
-                       class="px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 {{ request()->routeIs('contact') ? 'bg-[#1C2D27] text-amber-100 shadow-sm' : 'text-stone-700 hover:text-[#1C2D27] hover:bg-stone-100' }}">
-                        Kontak & RSVP
+                       class="px-3.5 py-2 rounded-full text-sm font-medium transition-all duration-200 {{ request()->routeIs('contact') ? 'bg-[#1C2D27] text-amber-100 shadow-sm' : 'text-stone-700 hover:text-[#1C2D27] hover:bg-stone-100' }}">
+                        Kontak
                     </a>
                 </nav>
 
-                <!-- CTA RSVP Button (Desktop) -->
-                <div class="hidden lg:block">
+                <!-- CTA & Admin Button (Desktop) -->
+                <div class="hidden lg:flex items-center gap-2.5">
+                    @if(session()->has('admin_user'))
+                        <a href="{{ route('admin.dashboard') }}"
+                           style="background-color: #1C2D27; color: #fef3c7;"
+                           class="px-4 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase bg-[#1C2D27] hover:bg-stone-800 text-amber-100 transition shadow-sm">
+                            Dashboard Admin
+                        </a>
+                    @else
+                        <a href="{{ route('login') }}"
+                           class="px-4 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase border border-stone-300 text-stone-700 hover:bg-stone-100 transition">
+                            Login Admin
+                        </a>
+                    @endif
                     <a href="{{ route('outlets.index') }}"
-                       class="px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase bg-amber-700 hover:bg-amber-800 text-white transition shadow-sm">
+                       style="background-color: #b45309; color: #ffffff;"
+                       class="px-4 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase bg-amber-700 hover:bg-amber-800 text-white transition shadow-sm">
                         Cari Restoran
                     </a>
                 </div>
@@ -78,9 +103,25 @@
                class="block px-4 py-2.5 rounded-lg text-base font-medium {{ request()->routeIs('outlets.*') ? 'bg-[#1C2D27] text-amber-100' : 'text-stone-800 hover:bg-stone-50' }}">
                 Outlet Kami
             </a>
+            <a href="{{ route('services.index') }}"
+               class="block px-4 py-2.5 rounded-lg text-base font-medium {{ request()->routeIs('services.*') ? 'bg-[#1C2D27] text-amber-100' : 'text-stone-800 hover:bg-stone-50' }}">
+                Produk & Layanan
+            </a>
+            <a href="{{ route('articles.index') }}"
+               class="block px-4 py-2.5 rounded-lg text-base font-medium {{ request()->routeIs('articles.*') ? 'bg-[#1C2D27] text-amber-100' : 'text-stone-800 hover:bg-stone-50' }}">
+                Artikel & Berita
+            </a>
+            <a href="{{ route('gallery.index') }}"
+               class="block px-4 py-2.5 rounded-lg text-base font-medium {{ request()->routeIs('gallery.*') ? 'bg-[#1C2D27] text-amber-100' : 'text-stone-800 hover:bg-stone-50' }}">
+                Galeri
+            </a>
             <a href="{{ route('contact') }}"
                class="block px-4 py-2.5 rounded-lg text-base font-medium {{ request()->routeIs('contact') ? 'bg-[#1C2D27] text-amber-100' : 'text-stone-800 hover:bg-stone-50' }}">
                 Kontak & RSVP
+            </a>
+            <a href="{{ session()->has('admin_user') ? route('admin.dashboard') : route('login') }}"
+               class="block px-4 py-2.5 rounded-lg text-base font-semibold bg-amber-100 text-amber-900">
+                {{ session()->has('admin_user') ? 'Dashboard Admin' : 'Login Admin' }}
             </a>
         </div>
     </header>
@@ -129,13 +170,16 @@
                     </p>
                 </div>
 
-                <!-- Col 2: Navigasi 4 Menu -->
+                <!-- Col 2: Navigasi Menu -->
                 <div>
                     <h4 class="text-xs font-semibold text-amber-200 tracking-widest uppercase mb-4">Navigasi Utama</h4>
                     <ul class="space-y-2.5 text-sm">
                         <li><a href="{{ route('home') }}" class="hover:text-amber-100 transition">Beranda</a></li>
                         <li><a href="{{ route('about') }}" class="hover:text-amber-100 transition">Tentang Kami</a></li>
-                        <li><a href="{{ route('outlets.index') }}" class="hover:text-amber-100 transition">Outlet & Cabang (10 Lokasi)</a></li>
+                        <li><a href="{{ route('outlets.index') }}" class="hover:text-amber-100 transition">Outlet & Cabang</a></li>
+                        <li><a href="{{ route('services.index') }}" class="hover:text-amber-100 transition">Produk & Layanan</a></li>
+                        <li><a href="{{ route('articles.index') }}" class="hover:text-amber-100 transition">Artikel & Berita</a></li>
+                        <li><a href="{{ route('gallery.index') }}" class="hover:text-amber-100 transition">Galeri Foto</a></li>
                         <li><a href="{{ route('contact') }}" class="hover:text-amber-100 transition">Kontak & Reservasi</a></li>
                     </ul>
                 </div>

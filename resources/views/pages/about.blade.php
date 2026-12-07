@@ -26,35 +26,27 @@
             <div>
                 <span class="text-xs uppercase tracking-[0.2em] font-bold text-amber-800">Our Founder & Vision</span>
                 <h2 class="text-3xl sm:text-4xl font-serif font-bold text-stone-900 mt-2 mb-6">
-                    Igniting a Culinary Spark Since 2016
+                    Igniting a Culinary Spark Since {{ $profile?->founded_year ?? '2016' }}
                 </h2>
-                <div class="space-y-4 text-stone-600 text-base leading-relaxed">
-                    <p>
-                        Pada tahun 2016, <strong>Anthony Sadeli</strong> menyalakan percikan kuliner baru di Indonesia dengan mendirikan <strong>GIOI</strong>. Berawal dari kecintaan terhadap keanekaragaman rempah dan tradisi memasak Asia Tenggara, GIOI dirancang untuk membawa hidangan rumahan menjadi pengalaman bersantap kelas dunia.
-                    </p>
-                    <p>
-                        Hingga kini, <strong>GIOI Group</strong> telah berkembang pesat menjadi kekuatan terkemuka di kancah restoran dan gaya hidup, membawahi koleksi merek kuliner yang fenomenal seperti <em>GIOI Bistro & Cafe, GIOI Cafe, GIOI Ocean Gourmet, The Brassey, Shabu Baru,</em> dan <em>Sinar Mandala (Est. 1980)</em>.
-                    </p>
-                    <p>
-                        Jangkauan kami melintasi jalanan trendi ibu kota Jakarta, dinamika kota Surabaya, hingga pantai eksotis Bali—menghadirkan pengalaman bersantap yang tak terlupakan di setiap titik lokasi.
-                    </p>
+                <div class="space-y-4 text-stone-600 text-base leading-relaxed whitespace-pre-line">
+                    {{ $profile?->about_description ?? 'Pada tahun 2016, Anthony Sadeli menyalakan percikan kuliner baru di Indonesia dengan mendirikan GIOI.' }}
                 </div>
 
                 <div class="mt-8 pt-6 border-t border-stone-200 flex items-center space-x-4">
                     <div class="w-12 h-12 rounded-full bg-[#1C2D27] flex items-center justify-center text-amber-200 font-serif font-bold text-lg">
-                        AS
+                        {{ strtoupper(substr($profile?->founder_name ?? 'AS', 0, 2)) }}
                     </div>
                     <div>
-                        <h4 class="font-serif font-bold text-stone-900 text-lg">Anthony Sadeli</h4>
-                        <p class="text-xs uppercase tracking-wider text-stone-500 font-medium">Founder & CEO, GIOI Group</p>
+                        <h4 class="font-serif font-bold text-stone-900 text-lg">{{ $profile?->founder_name ?? 'Anthony Sadeli' }}</h4>
+                        <p class="text-xs uppercase tracking-wider text-stone-500 font-medium">{{ $profile?->founder_title ?? 'Founder & CEO, GIOI Group' }}</p>
                     </div>
                 </div>
             </div>
 
             <!-- Founder & Dining Visual -->
             <div class="rounded-2xl overflow-hidden shadow-lg border border-stone-200 bg-stone-100">
-                <img src="https://images.unsplash.com/photo-1578474846511-04ba529f0b88?auto=format&fit=crop&w=1000&q=80"
-                     alt="Anthony Sadeli GIOI Group Dining Experience"
+                <img src="{{ $profile?->image_url ?? 'https://images.unsplash.com/photo-1578474846511-04ba529f0b88?auto=format&fit=crop&w=1000&q=80' }}"
+                     alt="{{ $profile?->company_name ?? 'GIOI Group' }}"
                      class="w-full h-80 sm:h-[460px] object-cover">
             </div>
 
@@ -77,9 +69,9 @@
                 <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-900 flex items-center justify-center text-2xl font-bold mb-5">
                     🌱
                 </div>
-                <h3 class="text-2xl font-serif font-bold text-stone-900 mb-3">Southeast Asian Heritage</h3>
+                <h3 class="text-2xl font-serif font-bold text-stone-900 mb-3">Visi Kami</h3>
                 <p class="text-stone-600 leading-relaxed text-sm">
-                    Menu kami memadukan tradisi dan inovasi, menawarkan perjalanan unik melintasi lanskap kuliner Asia yang beragam. Kami menghidupkan harmoni rasa di mana setiap suapan menceritakan kisahnya masing-masing.
+                    {{ $profile?->vision ?? 'Menu kami memadukan tradisi dan inovasi, menawarkan perjalanan unik melintasi lanskap kuliner Asia yang beragam.' }}
                 </p>
             </div>
 
@@ -88,9 +80,9 @@
                 <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-900 flex items-center justify-center text-2xl font-bold mb-5">
                     ✨
                 </div>
-                <h3 class="text-2xl font-serif font-bold text-stone-900 mb-3">Immersive Hospitality</h3>
+                <h3 class="text-2xl font-serif font-bold text-stone-900 mb-3">Misi Kami</h3>
                 <p class="text-stone-600 leading-relaxed text-sm">
-                    Bukan sekadar menyajikan hidangan lezat, kami merancang ruang berkonsep hangat, ramah, dan bernuansa estetik—mulai dari kafe produktif hingga dining tepi laut dengan iringan pertunjukan seni budaya.
+                    {{ $profile?->mission ?? 'Merancang ruang bersantap berkonsep hangat, ramah, dan estetik dengan pelayanan berstandar internasional.' }}
                 </p>
             </div>
         </div>

@@ -4,7 +4,7 @@
 
 @section('content')
 <!-- Header Banner Section -->
-<section class="relative bg-[#1C2D27] text-amber-50 py-20 overflow-hidden">
+<section class="relative bg-[#1C2D27] text-amber-50 py-20 overflow-hidden" style="background-color: #1C2D27; color: #fef3c7;">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
         <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-200 border border-amber-400/30 mb-4 tracking-wider uppercase">
             📍 Jaringan Restoran & Kafe
@@ -41,7 +41,7 @@
                     
                     <!-- Foto Outlet -->
                     <div class="relative h-56 w-full overflow-hidden bg-stone-100">
-                        <img src="{{ $outlet->image }}"
+                        <img src="{{ $outlet->image_url }}"
                              alt="{{ $outlet->name }}"
                              loading="lazy"
                              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
@@ -95,6 +95,7 @@
                                     </span>
                                 </div>
                                 <a href="{{ route('outlets.show', $outlet->slug) }}"
+                                   style="background-color: #1C2D27; color: #fef3c7;"
                                    class="inline-flex items-center px-4 py-2 rounded-lg bg-[#1C2D27] text-amber-100 hover:bg-stone-800 text-xs font-medium transition shadow-xs">
                                     Detail &rarr;
                                 </a>

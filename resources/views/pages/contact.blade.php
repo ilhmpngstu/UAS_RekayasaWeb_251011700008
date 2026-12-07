@@ -49,8 +49,9 @@
                     <p class="text-xs text-stone-300 leading-relaxed mb-4">
                         Untuk penawaran kerjasama B2B, sponsorship event, atau layanan banquet:
                     </p>
-                    <p class="text-xs text-amber-200 font-mono">partnership@gioigroup.com</p>
-                    <p class="text-xs text-amber-200 font-mono mt-1">+62 21 5088 6100</p>
+                    <p class="text-xs text-amber-200 font-mono">{{ $profile?->email ?? 'partnership@gioigroup.com' }}</p>
+                    <p class="text-xs text-amber-200 font-mono mt-1">{{ $profile?->phone ?? '+62 21 5088 6100' }}</p>
+                    <p class="text-xs text-stone-300 mt-2">{{ $profile?->address ?? 'Jl. Senopati Raya No. 88, Jakarta Selatan' }}</p>
                 </div>
             </div>
 
